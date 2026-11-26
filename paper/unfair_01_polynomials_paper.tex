@@ -89,9 +89,9 @@ Equivalently, in probabilistic language (Green's Open Problem~28), if $X$ and $Y
 Despite its elementary statement, the full conjecture remains open. Early progress began with Krasner and Ranulac (1937), who settled $1 + x + \cdots + x^n$ and, more generally, all palindromic 0--1 polynomials (see the survey in \href{https://arxiv.org/abs/2209.09843}{Ghidelli, arXiv:2209.09843}). Subsequent breakthroughs have proceeded along three main lines:
 \begin{itemize}
   \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-  \item \textbf{Sparse trinomial factor families:} Ghidelli (\href{https://arxiv.org/abs/2209.09843}{2022}) ruled out factors of degree at most $4$ and the first nontrivial infinite family $1 + a x^2 + x^5$ ($0 < a < 1$). In August 2026, \href{https://arxiv.org/abs/2608.19173}{arXiv:2608.19173} extended this to all high-degree trinomials $1 + a x^2 + x^k$ with odd $k \ge 341$, and in September 2026 \href{https://arxiv.org/html/2609.09215v1}{arXiv:2609.09215} proved Hare's $\epsilon$-unfair variant.
+  \item \textbf{Sparse trinomial factor families:} Ghidelli (\href{https://arxiv.org/abs/2209.09843}{2022}) ruled out factors of degree at most $4$ and the first nontrivial infinite family $1 + a x^2 + x^5$ ($0 < a < 1$). In August 2026, \href{https://arxiv.org/abs/2608.19173}{arXiv:2608.19173} extended this to all high-degree trinomials $1 + a x^2 + x^k$ with odd $k \ge 341$, and in September 2026 \href{https://arxiv.org/abs/2609.09215}{arXiv:2609.09215} proved Hare's $\epsilon$-unfair variant.
   \item \textbf{Computational verification:} Exhaustive checks on $\deg f$ progressed from Sil ($\le 12$), Alekseyev ($\le 26$), and Mueller ($\le 32$) to $\deg f \le 66$ via Positivstellensatz certificates (\href{https://mathoverflow.net/questions/339137/why-do-polynomials-with-coefficients-0-1-like-to-have-only-factors-with-0-1}{MathOverflow 339137}). On the factor side, Hare (\href{https://arxiv.org/abs/2307.07363}{arXiv:2307.07363}) eliminated all but $975$ of $7{,}141{,}686$ candidate factor patterns up to degree $15$.
-  \item \textbf{Structural criteria and large gaps:} Most recently, Hasanbegovi\'c (\href{https://arxiv.org/html/2611.14596v1}{arXiv:2611.14596}, November 2026) analyzed coefficient pairs $(b_i, c_i)$, proving that $f$ is fair whenever $\supp(f)$ contains no doubling pair $(i, 2i)$, that any factor with palindromic support must be a 0--1 polynomial, and that two-block polynomials $f(x) = x^{n - d_w} w(x) + v(x)$ (with $v$ fair) are fair whenever $n \ge \max\{d_w + 2 d_v,\, 2 d_w\}$.
+  \item \textbf{Structural criteria and large gaps:} Most recently, Hasanbegovi\'c (\href{https://arxiv.org/abs/2611.14596}{arXiv:2611.14596}, November 2026) analyzed coefficient pairs $(b_i, c_i)$, proving that $f$ is fair whenever $\supp(f)$ contains no doubling pair $(i, 2i)$, that any factor with palindromic support must be a 0--1 polynomial, and that two-block polynomials $f(x) = x^{n - d_w} w(x) + v(x)$ (with $v$ fair) are fair whenever $n \ge \max\{d_w + 2 d_v,\, 2 d_w\}$.
 \end{itemize}
 
 \takeaway{Main Contributions}{We sharpen both the support-sparsity criterion and the large-gap threshold of Hasanbegovi\'c (2026) using purely algebraic finite-sum arguments designed for direct formalization in Lean~4 and Mathlib.}
@@ -102,7 +102,7 @@ Despite its elementary statement, the full conjecture remains open. Early progre
 \label{tab:comparison}
 \begin{tabularx}{\linewidth}{lXX}
 \toprule
-\textbf{Structural Regime} & \textbf{Hasanbegovi\'c (\href{https://arxiv.org/html/2611.14596v1}{arXiv:2611.14596})} & \textbf{This Paper} \\
+\textbf{Structural Regime} & \textbf{Hasanbegovi\'c (\href{https://arxiv.org/abs/2611.14596}{arXiv:2611.14596})} & \textbf{This Paper} \\
 \midrule
 Sparse support criterion & Fair if $2i \notin S$ for all $i \in S \setminus \{0\}$ (no doubling pairs) & Fair if $S \setminus \{0\}$ or $S^* \setminus \{0\}$ is $3$-AP-free (allows arbitrarily many doubling pairs; Theorem~\ref{thm:3ap}) \\
 Low-degree base bound & Relies on external literature & Self-contained elementary proof for $\min(\deg g, \deg h) \le 4$ and $\deg f \le 9$ (Proposition~\ref{prop:deg4}) \\
@@ -140,7 +140,7 @@ Let $f = gh$ be as above with $f(0) = 1$. Then:
 Since $g, h$ are monic, $b_r = c_s = 1$. From $b_0 c_0 = a_0 = 1$ and $b_0, c_0 \ge 0$, we have $b_0, c_0 > 0$. By nonnegativity of coefficients, $b_i c_0 \le a_i \le 1$ and $b_0 c_i \le a_i \le 1$ for every $i \ge 0$; evaluating at $i = r$ gives $c_0 = b_r c_0 \le a_r \le 1$, and at $i = s$ gives $b_0 = b_0 c_s \le a_s \le 1$, forcing $b_0 = c_0 = 1$. Hence $0 \le b_i \le a_i \le 1$ and $0 \le c_j \le a_j \le 1$, which establishes~(1) and~(2). For $i > 0$, the pairs $(i, 0)$ and $(0, i)$ are distinct, so $b_i + c_i = b_i c_0 + b_0 c_i \le a_i \le 1$, establishing~(3). For~(4), by symmetry it suffices to assume $g$ is a 0--1 polynomial; then $c_0 = 1 \in \{0, 1\}$, and strong induction on $j \ge 1$ using $c_j = a_j - \sum_{i=1}^j b_i c_{j-i} \in \mathbb{Z} \cap [0, 1]$ shows $c_j \in \{0, 1\}$ for all $j$.
 \end{proof}
 
-Following \href{https://arxiv.org/html/2611.14596v1}{Hasanbegovi\'c (2026)}, an index $i > 0$ is called a \emph{double pair} if $b_i \in (0, 1)$ and $c_i \in (0, 1)$, and a \emph{half pair} if exactly one of $b_i, c_i$ lies in $(0, 1)$ (in which case Lemma~\ref{lem:basic}(3) forces the other to be $0$). Note that by Lemma~\ref{lem:basic}(3), $i > 0$ is a double pair if and only if $b_i > 0$ and $c_i > 0$.
+Following \href{https://arxiv.org/abs/2611.14596}{Hasanbegovi\'c (2026)}, an index $i > 0$ is called a \emph{double pair} if $b_i \in (0, 1)$ and $c_i \in (0, 1)$, and a \emph{half pair} if exactly one of $b_i, c_i$ lies in $(0, 1)$ (in which case Lemma~\ref{lem:basic}(3) forces the other to be $0$). Note that by Lemma~\ref{lem:basic}(3), $i > 0$ is a double pair if and only if $b_i > 0$ and $c_i > 0$.
 
 \begin{lemma}[First Non-Integer Index]\label{lem:first-dp}
 If $f = gh$ is unfair, then there exists at least one double pair. Moreover, the smallest index $i_1 > 0$ such that $b_{i_1} \notin \{0, 1\}$ or $c_{i_1} \notin \{0, 1\}$ is a double pair, and it satisfies
@@ -215,11 +215,11 @@ Immediate from Theorem~\ref{thm:3ap} and Lemma~\ref{lem:recip}.
 \end{proof}
 
 \begin{example}
-For any integer $t \ge 1$, the polynomial $f(x) = 1 + \sum_{j=0}^{t} x^{2^j}$ has $t$ distinct doubling pairs $(2^j, 2^{j+1})$ inside $S$, so the no-doubling-pair criterion of \href{https://arxiv.org/html/2611.14596v1}{Hasanbegovi\'c (2026)} does not apply. However, $S \setminus \{0\} = \{1, 2, 4, \dots, 2^t\}$ is $3$-AP-free (since $2^a + 2^c = 2^{b+1}$ with $a < b < c$ contradicts uniqueness of binary representations), so Corollary~\ref{cor:3ap-free} immediately proves that $f$ is fair.
+For any integer $t \ge 1$, the polynomial $f(x) = 1 + \sum_{j=0}^{t} x^{2^j}$ has $t$ distinct doubling pairs $(2^j, 2^{j+1})$ inside $S$, so the no-doubling-pair criterion of \href{https://arxiv.org/abs/2611.14596}{Hasanbegovi\'c (2026)} does not apply. However, $S \setminus \{0\} = \{1, 2, 4, \dots, 2^t\}$ is $3$-AP-free (since $2^a + 2^c = 2^{b+1}$ with $a < b < c$ contradicts uniqueness of binary representations), so Corollary~\ref{cor:3ap-free} immediately proves that $f$ is fair.
 \end{example}
 
 \begin{remark}[Quantitative Coverage Gain]
-Let $D(S) := \{i \in S \setminus \{0\} : 2i \in S\}$ denote the set of doubling-pair bases in $S$. Theorem~\ref{thm:3ap} strictly subsumes both the no-doubling-pair criterion of \href{https://arxiv.org/html/2611.14596v1}{Hasanbegovi\'c (2026)} (vacuously satisfied when $D(S) = \emptyset$, since Theorem~\ref{thm:3ap} requires $i_1 \in D(S)$) and Corollary~\ref{cor:3ap-free}. Over all $4{,}095$ monic 0--1 polynomials of degree $1 \le n \le 12$ with $f(0) = 1$, applying the no-doubling-pair criterion to $S$ or $S^*$ certifies $1{,}360$ polynomials ($33.2\%$), Corollary~\ref{cor:3ap-free} alone certifies $925$ polynomials ($22.6\%$, including $162$ polynomials for which both $D(S)$ and $D(S^*)$ are nonempty), and applying the full obstruction of Theorem~\ref{thm:3ap} to $S$ or $S^*$ certifies $2{,}742$ polynomials ($67.0\%$)---more than doubling the certified fraction.
+Let $D(S) := \{i \in S \setminus \{0\} : 2i \in S\}$ denote the set of doubling-pair bases in $S$. Theorem~\ref{thm:3ap} strictly subsumes both the no-doubling-pair criterion of \href{https://arxiv.org/abs/2611.14596}{Hasanbegovi\'c (2026)} (vacuously satisfied when $D(S) = \emptyset$, since Theorem~\ref{thm:3ap} requires $i_1 \in D(S)$) and Corollary~\ref{cor:3ap-free}. Over all $4{,}095$ monic 0--1 polynomials of degree $1 \le n \le 12$ with $f(0) = 1$, applying the no-doubling-pair criterion to $S$ or $S^*$ certifies $1{,}360$ polynomials ($33.2\%$), Corollary~\ref{cor:3ap-free} alone certifies $925$ polynomials ($22.6\%$, including $162$ polynomials for which both $D(S)$ and $D(S^*)$ are nonempty), and applying the full obstruction of Theorem~\ref{thm:3ap} to $S$ or $S^*$ certifies $2{,}742$ polynomials ($67.0\%$)---more than doubling the certified fraction.
 \end{remark}
 
 \section{Elementary Fairness for Low-Degree Factors}
@@ -259,7 +259,7 @@ If $f = 0$, then $f$ is vacuously fair. Otherwise, write $f(x) = x^t f_0(x)$ wit
 
 \section{Improved Large-Gap Tail Reduction}\label{sec:large-gap}
 
-In \href{https://arxiv.org/html/2611.14596v1}{Hasanbegovi\'c (2026)}, Theorem~4 establishes that a two-block 0--1 polynomial $f(x) = x^{n - d_w} w(x) + v(x)$ with $v$ fair is fair whenever $n \ge \max\{d_w + 2 d_v,\, 2 d_w\}$, and asks whether the lower bound on $n$ can be improved. We show that below $2 d_w$, down to $\frac{3 d_w + d_v}{2}$, the factors decouple completely into three disjoint degree windows, reducing fairness of $f$ to fairness of a much smaller upper tail polynomial.
+In \href{https://arxiv.org/abs/2611.14596}{Hasanbegovi\'c (2026)}, Theorem~4 establishes that a two-block 0--1 polynomial $f(x) = x^{n - d_w} w(x) + v(x)$ with $v$ fair is fair whenever $n \ge \max\{d_w + 2 d_v,\, 2 d_w\}$, and asks whether the lower bound on $n$ can be improved. We show that below $2 d_w$, down to $\frac{3 d_w + d_v}{2}$, the factors decouple completely into three disjoint degree windows, reducing fairness of $f$ to fairness of a much smaller upper tail polynomial.
 
 \begin{theorem}[Large-Gap Tail Reduction]\label{thm:large-gap}
 Let $v(x)$ and $w(x)$ be monic nonzero 0--1 polynomials of degrees $d_v = \deg v$ and $d_w = \deg w$ with $v(0) = w(0) = 1$, and suppose that $v$ is fair. Let $k := n - d_w$ and set $f(x) = x^k w(x) + v(x) = \sum_{m=0}^n a_m x^m$. Suppose that
@@ -378,13 +378,13 @@ L.~Ghidelli, \emph{Progress on the unfair 0--1-polynomials conjecture using line
 K.~G.~Hare, \emph{Computational progress on the unfair 0--1 polynomial conjecture}, arXiv:2307.07363 (2023), \url{https://arxiv.org/abs/2307.07363}.
 
 \bibitem{HighDegTrinomials2026}
-\emph{The Unfair 0--1 Polynomial Problem and High-Degree Trinomials}, arXiv:2608.19173 (August 2026), \url{https://arxiv.org/abs/2608.19173}.
+A.~Dvorsky, \emph{The Unfair 0--1 Polynomial Problem and High-Degree Trinomials}, arXiv:2608.19173 (August 2026), \url{https://arxiv.org/abs/2608.19173}.
 
 \bibitem{EpsilonUnfair2026}
-\emph{A proof of Hare's $\epsilon$ unfair conjecture}, arXiv:2609.09215 (September 2026), \url{https://arxiv.org/html/2609.09215v1}.
+T.~N.~Xuan, D.~H.~Pham, and H.~P.~Lan, \emph{A proof of Hare's $\epsilon$ unfair conjecture}, arXiv:2609.09215 (September 2026), \url{https://arxiv.org/abs/2609.09215}.
 
 \bibitem{Hasanbegovic2026}
-E.~Hasanbegovi\'c, \emph{Structural Results on the Unfair 0--1 Polynomial Conjecture}, arXiv:2611.14596 (November 2026), \url{https://arxiv.org/html/2611.14596v1}.
+E.~Hasanbegovi\'c, \emph{Structural Results on the Unfair 0--1 Polynomial Conjecture}, arXiv:2611.14596 (November 2026), \url{https://arxiv.org/abs/2611.14596}.
 
 \bibitem{FormalConjectures2026}
 M.~Firsching et al., \emph{Formal Conjectures: An Open and Evolving Benchmark for Verified Discovery in Mathematics}, arXiv:2605.13171 (2026), \url{https://github.com/google-deepmind/formal-conjectures}.
