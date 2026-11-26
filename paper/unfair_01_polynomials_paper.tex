@@ -35,6 +35,13 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\lc}{\operatorname{lc}}
 \newcommand{\Fair}{\mathrm{Fair}}
+% Optional: put a public GitHub repository URL inside the braces below to have it printed in
+% Section 6. Leave it empty to keep the neutral wording ("archived in the companion repository").
+\makeatletter
+\newcommand{\repoURL}{}
+% \ifrepoURL{<text used when \repoURL is empty>}{<text used when it is set>}
+\newcommand{\ifrepoURL}[2]{\ifx\repoURL\@empty #1\else #2\fi}
+\makeatother
 \newcommand{\takeaway}[2]{%
   \vspace{6pt}\noindent\colorbox{primary!8}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
@@ -63,7 +70,7 @@
 \maketitle
 
 \begin{abstract}
-The unfair 0--1 polynomial conjecture (posed by Letac around 1969 and formalized in the Lean~4 \emph{Formal Conjectures} benchmark as MathOverflow~339137 and Green's Open Problem~28) asks whether every factorization $f(x) = g(x)h(x)$ of a 0--1 polynomial into monic polynomials with nonnegative real coefficients must itself consist of 0--1 polynomials. Building on the coefficient-pair framework recently introduced by Hasanbegovi\'c (2026), we establish three elementary, self-contained structural results. First, we prove a local obstruction at the smallest non-integer pair showing that every unfair 0--1 polynomial $f$ with $f(0) = 1$ must contain a non-trivial $3$-term arithmetic progression inside its punctured support $\supp(f) \setminus \{0\}$; consequently, every 0--1 polynomial whose punctured support (or reciprocal punctured support) is $3$-AP-free is fair, even when it contains arbitrarily many doubling pairs $(i, 2i)$. Second, we give a short elementary proof that no unfair factorization can have a factor of degree at most $4$, whence every 0--1 polynomial of degree at most $9$ is unconditionally fair. Third, we answer Hasanbegovi\'c's question on tightening the large-gap bound for two-block polynomials $f(x) = x^{n - d_w} w(x) + v(x)$ with $v$ fair: whenever $n > \max\{d_w + 2 d_v,\, \frac{3 d_w + d_v}{2}\}$, fairness of $f$ reduces strictly to fairness of its upper tail $u(x)$ of degree at most $2d_w - n$, yielding the unconditional improved threshold $n \ge \max\{d_w + 2 d_v + 1,\, \lfloor \frac{3 d_w + d_v}{2} \rfloor + 1,\, 2 d_w - 9\}$. We also outline a companion Lean~4 / Mathlib formalization architecture aligned directly with \texttt{FormalConjectures/Mathoverflow/339137.lean}.
+The unfair 0--1 polynomial conjecture (posed by Letac around 1969 and formalized in the Lean~4 \emph{Formal Conjectures} benchmark as MathOverflow~339137 and Green's Open Problem~28) asks whether every factorization $f(x) = g(x)h(x)$ of a 0--1 polynomial into monic polynomials with nonnegative real coefficients must itself consist of 0--1 polynomials. Building on the coefficient-pair framework recently introduced by Hasanbegovi\'c (2026), we establish three elementary, self-contained structural results. First, we prove a local obstruction at the smallest non-integer pair showing that every unfair 0--1 polynomial $f$ with $f(0) = 1$ must contain a non-trivial $3$-term arithmetic progression inside its punctured support $\supp(f) \setminus \{0\}$; consequently, every 0--1 polynomial whose punctured support (or reciprocal punctured support) is $3$-AP-free is fair, even when it contains arbitrarily many doubling pairs $(i, 2i)$. Second, we give a short elementary proof that no unfair factorization can have a factor of degree at most $4$, whence every 0--1 polynomial of degree at most $9$ is unconditionally fair. Third, we answer Hasanbegovi\'c's question on tightening the large-gap bound for two-block polynomials $f(x) = x^{n - d_w} w(x) + v(x)$ with $v$ fair: whenever $n > \max\{d_w + 2 d_v,\, \frac{3 d_w + d_v}{2}\}$, fairness of $f$ reduces strictly to fairness of its upper tail $u(x)$ of degree at most $2d_w - n$, yielding the unconditional improved threshold $n \ge \max\{d_w + 2 d_v + 1,\, \lfloor \frac{3 d_w + d_v}{2} \rfloor + 1,\, 2 d_w - 9\}$. All main structural theorems and the bidirectional probabilistic equivalence are machine-checked in Lean~4 / Mathlib, aligned directly with \texttt{FormalConjectures/Mathoverflow/339137.lean}.
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 11C08, 11B25, 05A05.\\
@@ -330,7 +337,7 @@ If $u = 0$, Theorem~\ref{thm:large-gap} applies directly. Otherwise, $u_0$ is fa
 
 \section{Lean 4 and Mathlib Formalization Architecture}
 
-The theorems in Sections~2--5 are structured to integrate directly into the \href{https://github.com/google-deepmind/formal-conjectures}{Formal Conjectures} repository, extending \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Mathoverflow/339137.lean}{\texttt{FormalConjectures/Mathoverflow/339137.lean}}. We reuse the upstream predicate \texttt{IsZeroOne (P : $\mathbb{R}$[X]) := P.coeffs $\subseteq$ \{1\}} and organize the companion Lean~4 file (\texttt{Unfair01Structural.lean}, targeting Lean~4.33.1 / Mathlib with zero \texttt{sorry}s) into four modular layers:
+The theorems in Sections~2--5 are structured to integrate directly into the \href{https://github.com/google-deepmind/formal-conjectures}{Formal Conjectures} repository, extending \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Mathoverflow/339137.lean}{\texttt{FormalConjectures/Mathoverflow/339137.lean}}. We reuse the upstream predicate \texttt{IsZeroOne (P : $\mathbb{R}$[X]) := P.coeffs $\subseteq$ \{1\}} and organize the companion Lean~4 file (\texttt{Unfair01Structural.lean}) into four modular layers:
 
 \begin{lstlisting}[mathescape=true]
 def IsZeroOne (P : Polynomial $\mathbb{R}$) : Prop := P.coeffs $\subseteq$ {1}
@@ -353,6 +360,8 @@ def ThreeAPFree (S : Finset $\mathbb{N}$) : Prop :=
 \end{enumerate}
 
 In addition, a companion module (\texttt{Unfair01Probabilistic.lean}) formalizes the bidirectional equivalence between the polynomial statement and the probabilistic formulation over finitely-supported integer distributions (MathOverflow~339137 $\leftrightarrow$ Green's Open Problem~28) via shifted, normalized probability generating functions.
+
+Both modules have been machine-checked in Lean~4.33.1 / Mathlib with \texttt{autoImplicit = false} and \texttt{relaxedAutoImplicit = false} under \texttt{lake --wfail build} (zero errors, zero warnings, and zero \texttt{sorry}s). An automated \texttt{\#print axioms} audit (\texttt{AxiomAudit.lean}) confirms that every main theorem depends exclusively on the standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). \ifrepoURL{The verified Lean~4 source files, continuous-integration workflow, and Python coverage script are archived in the companion repository.}{The verified Lean~4 source files, continuous-integration workflow, and Python coverage script are publicly available at \url{\repoURL}.}
 
 \section*{Acknowledgements}
 The author thanks the Mathlib and \href{https://github.com/google-deepmind/formal-conjectures}{Formal Conjectures} communities for maintaining the open Lean~4 benchmark that motivated this work, as well as the contributors to \href{https://mathoverflow.net/questions/339137/why-do-polynomials-with-coefficients-0-1-like-to-have-only-factors-with-0-1}{MathOverflow Question~339137} for documenting computational bounds and structural progress on the conjecture.
