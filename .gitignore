@@ -1,0 +1,8 @@
+.lake/
+axiom_audit.log
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

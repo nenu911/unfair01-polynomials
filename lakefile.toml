@@ -1,0 +1,19 @@
+name = "unfair01"
+defaultTargets = ["Unfair01Structural", "Unfair01Probabilistic"]
+
+# Mirror the leanOptions used by google-deepmind/formal-conjectures
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Unfair01Structural"
+
+[[lean_lib]]
+name = "Unfair01Probabilistic"

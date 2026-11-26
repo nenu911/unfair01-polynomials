@@ -1,0 +1,57 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          set -o pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Show toolchain
+        run: lean --version
+
+      - name: Resolve dependencies
+        run: lake update
+
+      - name: Get Mathlib olean cache
+        run: |
+          lake exe cache unpack || true
+          lake exe cache get
+
+      # A single build with warnings-as-errors. Building twice would hide
+      # warnings: the second build is a no-op and would replay nothing.
+      - name: Build (warnings are errors)
+        run: lake --wfail build
+
+      - name: Reject sorry / admit in the formalization
+        run: |
+          if grep -nE '(^|[^A-Za-z0-9_])(sorry|admit)([^A-Za-z0-9_]|$)' \
+              Unfair01Structural.lean Unfair01Probabilistic.lean; then
+            echo "ERROR: sorry/admit found in the formalization"
+            exit 1
+          fi
+          echo "No sorry/admit in the sources."
+
+      - name: Run axiom audit (fail on sorryAx)
+        run: |
+          set -o pipefail
+          lake env lean AxiomAudit.lean | tee axiom_audit.log
+          if grep -q "sorryAx" axiom_audit.log; then
+            echo "ERROR: sorryAx detected in axiom audit!"
+            exit 1
+          fi
+
+      - name: Run numerical verification script
+        run: python3 scripts/verify_theorems.py
