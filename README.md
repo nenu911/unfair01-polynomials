@@ -37,6 +37,22 @@ refinement of Theorem 3.1, on which the coverage count of Remark 3.4 rests; the 
 Lemmas 2.1 and 2.4; and Corollary 5.5, whose palindromic branch invokes the classical
 Krasner–Ranulac theorem.
 
+## How to Cite
+
+If you use this formalization or the results of the paper, please cite the preprint
+(arXiv identifier will be added once posted) or, in the meantime, this archived repository:
+
+```bibtex
+@misc{jiang2026unfair01,
+  author       = {Zhiyu Jiang},
+  title        = {Arithmetic-Progression Obstructions and Improved Large-Gap Bounds
+                  for the Unfair {0--1} Polynomial Conjecture},
+  year         = {2026},
+  howpublished = {\url{https://github.com/nenu911/unfair01-polynomials}},
+  note         = {Lean 4 / Mathlib formalization and manuscript}
+}
+```
+
 ## Local Verification
 
 Toolchain and Mathlib are pinned to `v4.33.1` with `autoImplicit = false` and `relaxedAutoImplicit = false`.

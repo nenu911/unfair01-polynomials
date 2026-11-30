@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this formalization or the results it verifies, please cite the preprint or this repository."
+title: "Arithmetic-Progression Obstructions and Improved Large-Gap Bounds for the Unfair 0-1 Polynomial Conjecture"
+abstract: >-
+  Lean 4 / Mathlib formalization, manuscript, and numerical verification scripts for
+  three structural results on the unfair 0-1 polynomial conjecture: a local 3-AP
+  obstruction at the first non-integer pair, an elementary proof that no unfair
+  factorization has a factor of degree at most 4 (hence degree 9 is unconditionally
+  fair), and a tail reduction that lowers the large-gap threshold of Hasanbegovic (2026).
+authors:
+  - family-names: Jiang
+    given-names: Zhiyu
+    email: zhiyujiang962@gmail.com
+version: "1.0"
+date-released: "2026-11-30"
+license: MIT
+repository-code: "https://github.com/nenu911/unfair01-polynomials"
+keywords:
+  - unfair 0-1 polynomial conjecture
+  - Newman polynomials
+  - arithmetic progressions
+  - Lean 4
+  - Mathlib
+  - formal verification
