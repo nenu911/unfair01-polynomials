@@ -1,6 +1,11 @@
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \renewcommand{\ttdefault}{lmtt}
+\fi
 \usepackage{mathptmx}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,tabularx}
@@ -21,6 +26,7 @@
 
 \setlength{\parskip}{6pt plus 2pt minus 1pt}
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -35,8 +41,9 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\lc}{\operatorname{lc}}
 \newcommand{\Fair}{\mathrm{Fair}}
-% Optional: put a public GitHub repository URL inside the braces below to have it printed in
-% Section 6. Leave it empty to keep the neutral wording ("archived in the companion repository").
+% Optional: put a public GitHub repository URL (e.g. https://github.com/nenu911/unfair01-polynomials
+% once made public) inside the braces below to have it printed in Section 6. Leave it empty to keep
+% the neutral wording ("archived in the companion repository").
 \makeatletter
 \newcommand{\repoURL}{}
 % \ifrepoURL{<text used when \repoURL is empty>}{<text used when it is set>}
@@ -70,7 +77,7 @@
 \maketitle
 
 \begin{abstract}
-The unfair 0--1 polynomial conjecture (posed by Letac around 1969 and formalized in the Lean~4 \emph{Formal Conjectures} benchmark as MathOverflow~339137 and Green's Open Problem~28) asks whether every factorization $f(x) = g(x)h(x)$ of a 0--1 polynomial into monic polynomials with nonnegative real coefficients must itself consist of 0--1 polynomials. Building on the coefficient-pair framework recently introduced by Hasanbegovi\'c (2026), we establish three elementary, self-contained structural results. First, we prove a local obstruction at the smallest non-integer pair showing that every unfair 0--1 polynomial $f$ with $f(0) = 1$ must contain a non-trivial $3$-term arithmetic progression inside its punctured support $\supp(f) \setminus \{0\}$; consequently, every 0--1 polynomial whose punctured support (or reciprocal punctured support) is $3$-AP-free is fair, even when it contains arbitrarily many doubling pairs $(i, 2i)$. Second, we give a short elementary proof that no unfair factorization can have a factor of degree at most $4$, whence every 0--1 polynomial of degree at most $9$ is unconditionally fair. Third, we answer Hasanbegovi\'c's question on tightening the large-gap bound for two-block polynomials $f(x) = x^{n - d_w} w(x) + v(x)$ with $v$ fair: whenever $n > \max\{d_w + 2 d_v,\, \frac{3 d_w + d_v}{2}\}$, fairness of $f$ reduces strictly to fairness of its upper tail $u(x)$ of degree at most $2d_w - n$, yielding the unconditional improved threshold $n \ge \max\{d_w + 2 d_v + 1,\, \lfloor \frac{3 d_w + d_v}{2} \rfloor + 1,\, 2 d_w - 9\}$. All main structural theorems and the bidirectional probabilistic equivalence are machine-checked in Lean~4 / Mathlib, aligned directly with \texttt{FormalConjectures/Mathoverflow/339137.lean}.
+The unfair 0--1 polynomial conjecture (posed by Letac around 1969 and formalized in the Lean~4 \emph{Formal Conjectures} benchmark as MathOverflow~339137 and Green's Open Problem~28) asks whether every factorization $f(x) = g(x)h(x)$ of a 0--1 polynomial into monic polynomials with nonnegative real coefficients must itself consist of 0--1 polynomials. Building on the coefficient-pair framework recently introduced by Hasanbegovi\'c (2026), we establish three elementary, self-contained structural results. First, we prove a local obstruction at the smallest non-integer pair showing that every unfair 0--1 polynomial $f$ with $f(0) = 1$ must contain a non-trivial $3$-term arithmetic progression inside its punctured support $\supp(f) \setminus \{0\}$; consequently, every 0--1 polynomial whose punctured support (or reciprocal punctured support) is $3$-AP-free is fair, even when it contains arbitrarily many doubling pairs $(i, 2i)$. Second, we give a complete elementary proof (noted without proof by Ghidelli, 2022) that no unfair factorization can have a factor of degree at most $4$, whence every 0--1 polynomial of degree at most $9$ is unconditionally fair. Third, we address Hasanbegovi\'c's question on tightening the large-gap bound for two-block polynomials $f(x) = x^{n - d_w} w(x) + v(x)$ with $v$ fair: whenever $n > \max\{d_w + 2 d_v,\, \frac{3 d_w + d_v}{2}\}$, fairness of $f$ reduces strictly to fairness of its upper tail $u(x)$ of degree at most $2d_w - n$. Combining this tail reduction with our degree-$9$ bound yields the unconditional threshold $n \ge \max\{d_w + 2 d_v + 1,\, \lfloor \frac{3 d_w + d_v}{2} \rfloor + 1,\, 2 d_w - 9\}$, strictly improving Hasanbegovi\'c's bound $n \ge \max\{d_w + 2 d_v,\, 2 d_w\}$ whenever $d_w \ge \max\{2 d_v + 2,\, 3\}$ (saving up to $9$ degrees unconditionally, up to $66$ degrees under reported computational bounds, and linearly many degrees in $d_w$ for structured tails). The main structural theorems, in the one-sided forms used in the proofs below, and the bidirectional probabilistic equivalence are machine-checked in Lean~4 / Mathlib, aligned directly with \texttt{FormalConjectures/Mathoverflow/339137.lean}.
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 11C08, 11B25, 05A05.\\
@@ -86,27 +93,27 @@ A real polynomial $f(x) = \sum_{k=0}^n a_k x^k \in \mathbb{R}[x]$ is called a \e
 
 Equivalently, in probabilistic language (Green's Open Problem~28), if $X$ and $Y$ are independent finitely-supported integer-valued random variables whose sum $X + Y$ is uniformly distributed on its support, then $X$ and $Y$ must each be uniformly distributed on their respective supports.
 
-Despite its elementary statement, the full conjecture remains open. Early progress began with Krasner and Ranulac (1937), who settled $1 + x + \cdots + x^n$ and, more generally, all palindromic 0--1 polynomials (see the survey in \href{https://arxiv.org/abs/2209.09843}{Ghidelli, arXiv:2209.09843}). Subsequent breakthroughs have proceeded along three main lines:
+Despite its elementary statement, the full conjecture remains open. Early progress began with Krasner and Ranulac~\cite{KrasnerRanulac1937} (1937), who settled $1 + x + \cdots + x^n$ by an argument that extends to all palindromic 0--1 polynomials (see the survey in \href{https://arxiv.org/abs/2209.09843}{Ghidelli, arXiv:2209.09843}, Section~1). Subsequent breakthroughs have proceeded along three main lines:
 \begin{itemize}
   \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-  \item \textbf{Sparse trinomial factor families:} Ghidelli (\href{https://arxiv.org/abs/2209.09843}{2022}) ruled out factors of degree at most $4$ and the first nontrivial infinite family $1 + a x^2 + x^5$ ($0 < a < 1$). In August 2026, \href{https://arxiv.org/abs/2608.19173}{arXiv:2608.19173} extended this to all high-degree trinomials $1 + a x^2 + x^k$ with odd $k \ge 341$, and in September 2026 \href{https://arxiv.org/abs/2609.09215}{arXiv:2609.09215} proved Hare's $\epsilon$-unfair variant.
-  \item \textbf{Computational verification:} Exhaustive checks on $\deg f$ progressed from Sil ($\le 12$), Alekseyev ($\le 26$), and Mueller ($\le 32$) to $\deg f \le 66$ via Positivstellensatz certificates (\href{https://mathoverflow.net/questions/339137/why-do-polynomials-with-coefficients-0-1-like-to-have-only-factors-with-0-1}{MathOverflow 339137}). On the factor side, Hare (\href{https://arxiv.org/abs/2307.07363}{arXiv:2307.07363}) eliminated all but $975$ of $7{,}141{,}686$ candidate factor patterns up to degree $15$.
-  \item \textbf{Structural criteria and large gaps:} Most recently, Hasanbegovi\'c (\href{https://arxiv.org/abs/2611.14596}{arXiv:2611.14596}, November 2026) analyzed coefficient pairs $(b_i, c_i)$, proving that $f$ is fair whenever $\supp(f)$ contains no doubling pair $(i, 2i)$, that any factor with palindromic support must be a 0--1 polynomial, and that two-block polynomials $f(x) = x^{n - d_w} w(x) + v(x)$ (with $v$ fair) are fair whenever $n \ge \max\{d_w + 2 d_v,\, 2 d_w\}$.
+  \item \textbf{Sparse trinomial factor families:} Ghidelli (\href{https://arxiv.org/abs/2209.09843}{2022}) noted without proof that factors of degree at most $4$ can be ruled out combinatorially, and settled the first nontrivial infinite family $1 + a x^2 + x^5$ ($0 < a < 1$). In 2026, Dvorsky (\href{https://arxiv.org/abs/2608.19173}{arXiv:2608.19173}) extended this to all high-degree trinomials $1 + a x^2 + x^k$ with odd $k \ge 341$, and Xuan, Pham, and Lan (\href{https://arxiv.org/abs/2609.09215}{arXiv:2609.09215}) proved Hare's $\epsilon$-unfair variant.
+  \item \textbf{Computational verification:} Exhaustive checks on $\deg f$ progressed from Sil ($\le 12$), Alekseyev ($\le 26$), and Mueller ($\le 32$, via exact Gr\"obner bases) to a computation reported by Zhang (\href{https://mathoverflow.net/questions/339137/why-do-polynomials-with-coefficients-0-1-like-to-have-only-factors-with-0-1}{MathOverflow 339137}, June 2026) reaching $\deg f \le 66$ via rational Positivstellensatz certificates~\cite{MO339137}. On the factor side, Hare (\href{https://arxiv.org/abs/2307.07363}{arXiv:2307.07363}) eliminated all but $975$ of $7{,}141{,}686$ candidate factor patterns up to degree $15$.
+  \item \textbf{Structural criteria and large gaps:} Most recently, Hasanbegovi\'c (\href{https://arxiv.org/abs/2611.14596}{arXiv:2611.14596}, November 2026) analyzed coefficient pairs $(b_i, c_i)$, proving that $f$ is fair whenever $\supp(f)$ contains no doubling pair $(i, 2i)$, that any factor with palindromic support must be a 0--1 polynomial, and that two-block polynomials $f(x) = x^{n - d_w} w(x) + v(x)$ (with $v$ fair) are fair whenever $n \ge \max\{d_w + 2 d_v,\, 2 d_w\}$ (and $n \ge 1$).
 \end{itemize}
 
-\takeaway{Main Contributions}{We sharpen both the support-sparsity criterion and the large-gap threshold of Hasanbegovi\'c (2026) using purely algebraic finite-sum arguments designed for direct formalization in Lean~4 and Mathlib.}
+\takeaway{Main Contributions}{We sharpen the support-sparsity criterion and introduce a three-band tail reduction below the $2 d_w$ large-gap barrier of Hasanbegovi\'c (2026), using purely algebraic finite-sum arguments formalized in Lean~4 and Mathlib.}
 
 \begin{table}[!htbp]
 \centering
 \caption{Comparison between Hasanbegovi\'c (November 2026) and the results established in this paper.}
 \label{tab:comparison}
-\begin{tabularx}{\linewidth}{lXX}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 \textbf{Structural Regime} & \textbf{Hasanbegovi\'c (\href{https://arxiv.org/abs/2611.14596}{arXiv:2611.14596})} & \textbf{This Paper} \\
 \midrule
 Sparse support criterion & Fair if $2i \notin S$ for all $i \in S \setminus \{0\}$ (no doubling pairs) & Fair if $S \setminus \{0\}$ or $S^* \setminus \{0\}$ is $3$-AP-free (allows arbitrarily many doubling pairs; Theorem~\ref{thm:3ap}) \\
-Low-degree base bound & Relies on external literature & Self-contained elementary proof for $\min(\deg g, \deg h) \le 4$ and $\deg f \le 9$ (Proposition~\ref{prop:deg4}) \\
-Large-gap two-block bound & $n \ge \max\{d_w + 2 d_v,\, 2 d_w\}$ & Tail reduction for $n > \max\{d_w + 2 d_v,\, \frac{3d_w + d_v}{2}\}$ (Theorem~\ref{thm:large-gap}); unconditional for $n \ge \max\{d_w + 2d_v + 1,\, \lfloor \frac{3d_w + d_v}{2}\rfloor + 1,\, 2d_w - 9\}$ (Corollary~\ref{cor:uncond-gap}) \\
+Low-degree factor bound & Not needed at $n \ge 2 d_w$ (noted without proof in Ghidelli, 2022) & Complete elementary proof and Lean~4 formalization for $\min(\deg g, \deg h) \le 4$ and $\deg f \le 9$ (Proposition~\ref{prop:deg4}, Corollary~\ref{cor:deg9}) \\
+Large-gap two-block bound & $n \ge \max\{d_w + 2 d_v,\, 2 d_w\}$ (with $n \ge 1$) & Tail reduction for $n > \max\{d_w + 2 d_v,\, \frac{3d_w + d_v}{2}\}$ (Theorem~\ref{thm:large-gap}); unconditional bound $n \ge \max\{d_w + 2d_v + 1,\, \lfloor \frac{3d_w + d_v}{2}\rfloor + 1,\, 2d_w - 9\}$, strictly lower whenever $d_w \ge \max\{2 d_v + 2,\, 3\}$ (Corollary~\ref{cor:uncond-gap}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -218,13 +225,13 @@ Immediate from Theorem~\ref{thm:3ap} and Lemma~\ref{lem:recip}.
 For any integer $t \ge 1$, the polynomial $f(x) = 1 + \sum_{j=0}^{t} x^{2^j}$ has $t$ distinct doubling pairs $(2^j, 2^{j+1})$ inside $S$, so the no-doubling-pair criterion of \href{https://arxiv.org/abs/2611.14596}{Hasanbegovi\'c (2026)} does not apply. However, $S \setminus \{0\} = \{1, 2, 4, \dots, 2^t\}$ is $3$-AP-free (since $2^a + 2^c = 2^{b+1}$ with $a < b < c$ contradicts uniqueness of binary representations), so Corollary~\ref{cor:3ap-free} immediately proves that $f$ is fair.
 \end{example}
 
-\begin{remark}[Quantitative Coverage Gain]
+\begin{remark}[Quantitative Coverage Gain]\label{rem:coverage}
 Let $D(S) := \{i \in S \setminus \{0\} : 2i \in S\}$ denote the set of doubling-pair bases in $S$. Theorem~\ref{thm:3ap} strictly subsumes both the no-doubling-pair criterion of \href{https://arxiv.org/abs/2611.14596}{Hasanbegovi\'c (2026)} (vacuously satisfied when $D(S) = \emptyset$, since Theorem~\ref{thm:3ap} requires $i_1 \in D(S)$) and Corollary~\ref{cor:3ap-free}. Over all $4{,}095$ monic 0--1 polynomials of degree $1 \le n \le 12$ with $f(0) = 1$, applying the no-doubling-pair criterion to $S$ or $S^*$ certifies $1{,}360$ polynomials ($33.2\%$), Corollary~\ref{cor:3ap-free} alone certifies $925$ polynomials ($22.6\%$, including $162$ polynomials for which both $D(S)$ and $D(S^*)$ are nonempty), and applying the full obstruction of Theorem~\ref{thm:3ap} to $S$ or $S^*$ certifies $2{,}742$ polynomials ($67.0\%$)---more than doubling the certified fraction.
 \end{remark}
 
 \section{Elementary Fairness for Low-Degree Factors}
 
-To obtain a completely self-contained unconditional threshold in Section~\ref{sec:large-gap} (without invoking external computational verifications), we record a concise elementary proof for factors of degree at most $4$.
+Ghidelli~\cite[Section~1]{Ghidelli2022} observed that the combinatorial methods of Krasner and Ranulac extend to rule out unfair factors of degree at most $4$, omitting the details for lack of space; likewise, fairness for $\deg f \le 9$ is already covered computationally~\cite{Ghidelli2022,MO339137}. To obtain a completely self-contained, machine-checked threshold in Section~\ref{sec:large-gap} without relying on external computer searches, we record a short elementary proof here.
 
 \begin{proposition}[Factors of Degree at Most $4$]\label{prop:deg4}
 Let $f = gh$ be a monic nonnegative factorization of a 0--1 polynomial with $f(0) = 1$. If $\min(\deg g, \deg h) \le 4$, then $g$ and $h$ are 0--1 polynomials.
@@ -316,12 +323,22 @@ Under the notation of Theorem~\ref{thm:large-gap}, suppose $v$ is fair. If
 \[
   n \ge \max\left\{d_w + 2 d_v + 1,\; \left\lfloor \frac{3 d_w + d_v}{2} \right\rfloor + 1,\; 2 d_w - 9\right\},
 \]
-then $f(x) = x^{n - d_w} w(x) + v(x)$ is unconditionally fair. Moreover, if one invokes the Positivstellensatz verification up to degree $66$ (\href{https://mathoverflow.net/questions/339137/why-do-polynomials-with-coefficients-0-1-like-to-have-only-factors-with-0-1}{MathOverflow 339137}), the final entry $2 d_w - 9$ relaxes to $2 d_w - 66$.
+then $f(x) = x^{n - d_w} w(x) + v(x)$ is unconditionally fair. Moreover, if one invokes the Positivstellensatz computation up to degree $66$ reported by Zhang~\cite{MO339137}, the final entry $2 d_w - 9$ relaxes to $2 d_w - 66$.
 \end{corollary}
 
 \begin{proof}
-The first two lower bounds are equivalent to $n > d_w + 2 d_v$ and $2n > 3 d_w + d_v$. If $n \ge 2 d_w$, then $2k = 2(n - d_w) \ge n$, so either $u = 0$ (if $2k > n$) or $u(x) = a_n = 1$ (if $2k = n$); in either case $u$ is fair. If $n < 2 d_w$, then $u$ is a 0--1 polynomial of degree $n - 2k = 2 d_w - n \le 9$, so $u$ is fair by Corollary~\ref{cor:deg9}. In all cases Theorem~\ref{thm:large-gap} implies that $f$ is fair.
+The first two lower bounds are equivalent to $n > d_w + 2 d_v$ and $2n > 3 d_w + d_v$. If $n \ge 2 d_w$, then $2k = 2(n - d_w) \ge n$, so either $u = 0$ (if $2k > n$) or $u(x) = a_n = 1$ (if $2k = n$); in either case $u$ is fair. If $n < 2 d_w$, then $u$ is a 0--1 polynomial of degree at most $n - 2k = 2 d_w - n \le 9$, so $u$ is fair by Corollary~\ref{cor:deg9}. In all cases Theorem~\ref{thm:large-gap} implies that $f$ is fair.
 \end{proof}
+
+\begin{remark}[Regime Comparison, Boundary Case, and Symmetry]\label{rem:regime}
+A direct comparison with Hasanbegovi\'c's bound $N_{\mathrm{H}} := \max\{d_w + 2 d_v,\, 2 d_w\}$~\cite[Theorem~4]{Hasanbegovic2026} clarifies the exact scope of Corollary~\ref{cor:uncond-gap}:
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Strict-improvement regime:} Corollary~\ref{cor:uncond-gap} gives a strictly smaller lower bound than $N_{\mathrm{H}}$ if and only if $d_w \ge \max\{2 d_v + 2,\, 3\}$, and coincides with $N_{\mathrm{H}}$ when $d_w = 2 d_v + 1$ or $(d_v, d_w) \in \{(0, 1), (0, 2)\}$. For $d_w \ge 2 d_v + 19$, the active term is $2 d_w - 9$, yielding an unconditional additive saving of $9$ degrees (or $66$ degrees under Zhang's reported bound), whereas Corollary~\ref{cor:arb-tail} below yields a \emph{linear} saving of up to $\lfloor \frac{d_w - d_v - 1}{2} \rfloor$ degrees whenever the upper tail is structurally fair.
+  \item \textbf{Boundary $n = d_w + 2 d_v$:} When $d_v \ge 1$ and $d_w \le 2 d_v$, Hasanbegovi\'c's Theorem~4 additionally covers the boundary value $n = d_w + 2 d_v$ (at $d_v = d_w = n = 0$, $f(x) = 2$ is not a 0--1 polynomial, so $n \ge 1$ is necessary). Combining Corollary~\ref{cor:uncond-gap} with~\cite[Theorem~4]{Hasanbegovic2026} therefore certifies fairness whenever $n \ge 1$ satisfies either bound, i.e., $n \ge \min\{N_{\mathrm{H}},\, \max\{d_w + 2 d_v + 1,\, \lfloor \frac{3 d_w + d_v}{2} \rfloor + 1,\, 2 d_w - 9\}\}$.
+  \item \textbf{Constant terms and reciprocal duality:} Assuming $v(0) = w(0) = 1$ entails no loss of generality: writing $v(x) = x^{t_v} v_0(x)$ and $w(x) = x^{t_w} w_0(x)$ with $v_0(0) = w_0(0) = 1$ factors $x^{t_v}$ out of $f$ via Lemma~\ref{lem:x-pow}. Likewise, applying Lemma~\ref{lem:recip} to $f^*(x) = x^{n - d_v} v^*(x) + w^*(x)$ immediately yields the dual criterion when $w$ (rather than $v$) is assumed fair.
+\end{enumerate}
+\end{remark}
 
 \begin{example}
 Take $v(x) = 1$ ($d_v = 0$, trivially fair), $d_w = 18$, and $n = 28$ (so $k = 10$). Then $f(x) = x^{10} w(x) + 1$ lies $8$ degrees below Hasanbegovi\'c's threshold $2 d_w = 36$, yet satisfies $n = 28 > \max\{18, 27\}$ and $2 d_w - n = 8 \le 9$. Hence Corollary~\ref{cor:uncond-gap} certifies that $x^{10} w(x) + 1$ is unconditionally fair for every monic 0--1 polynomial $w$ of degree $18$ with $w(0) = 1$.
@@ -332,7 +349,7 @@ Let $v, w, n, u$ be as in Theorem~\ref{thm:large-gap} with $v$ fair and $n > \ma
 \end{corollary}
 
 \begin{proof}
-If $u = 0$, Theorem~\ref{thm:large-gap} applies directly. Otherwise, $u_0$ is fair by Krasner--Ranulac (when $u_0$ is palindromic) or by Corollary~\ref{cor:3ap-free} (when $\supp(u_0) \setminus \{0\}$ or $\supp(u_0^*) \setminus \{0\}$ is $3$-AP-free). By Lemma~\ref{lem:x-pow}, $u = x^t u_0$ is also fair, so Theorem~\ref{thm:large-gap} implies that $f$ is fair.
+If $u = 0$, Theorem~\ref{thm:large-gap} applies directly. Otherwise, $u_0$ is fair by Krasner--Ranulac~\cite{KrasnerRanulac1937} (see~\cite[Section~1]{Ghidelli2022} when $u_0$ is palindromic) or by Corollary~\ref{cor:3ap-free} (when $\supp(u_0) \setminus \{0\}$ or $\supp(u_0^*) \setminus \{0\}$ is $3$-AP-free). By Lemma~\ref{lem:x-pow}, $u = x^t u_0$ is also fair, so Theorem~\ref{thm:large-gap} implies that $f$ is fair.
 \end{proof}
 
 \section{Lean 4 and Mathlib Formalization Architecture}
@@ -353,15 +370,17 @@ def ThreeAPFree (S : Finset $\mathbb{N}$) : Prop :=
 
 \begin{enumerate}
   \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-  \item \textbf{Core bounds \& symmetry:} Formalizes Lemma~\ref{lem:x-pow} (\texttt{isFair\_X\_pow\_mul}), Lemma~\ref{lem:basic} (also resolving \texttt{TODO(lezeau)} in \texttt{339137.lean}), Lemma~\ref{lem:first-dp} via \texttt{Nat.find}, and Lemma~\ref{lem:recip} via \texttt{Polynomial.reverse} and \texttt{Polynomial.revAt}.
-  \item \textbf{3-AP obstruction engine:} Formalizes Theorem~\ref{thm:3ap} and Corollary~\ref{cor:3ap-free} using \texttt{Polynomial.coeff\_mul} and \texttt{Finset.Nat.sum\_antidiagonal\_eq\_sum\_range\_succ}.
-  \item \textbf{Low-degree fairness:} Formalizes Proposition~\ref{prop:deg4} and Corollary~\ref{cor:deg9} via finite case splits (\texttt{interval\_cases}) and \texttt{nlinarith}.
-  \item \textbf{Large-gap tail reduction:} Formalizes Theorem~\ref{thm:large-gap} and Corollary~\ref{cor:uncond-gap} by splitting polynomials into low-degree truncations (\texttt{lowTrunc}) and shifted upper tails (\texttt{upperTail}), avoiding all floating-point arithmetic or \texttt{native\_decide}.
+  \item \textbf{Core bounds \& symmetry:} Formalizes Lemma~\ref{lem:x-pow} (\texttt{isFair\_\allowbreak{}X\_\allowbreak{}pow\_\allowbreak{}mul}), Lemma~\ref{lem:basic} (\texttt{coeff\_\allowbreak{}bounds\_\allowbreak{}of\_\allowbreak{}factorization} and \texttt{isZeroOne\_\allowbreak{}right\_\allowbreak{}of\_\allowbreak{}left}, also resolving \texttt{TODO(lezeau)} in \texttt{339137.lean}), Lemma~\ref{lem:first-dp} (\texttt{exists\_\allowbreak{}first\_\allowbreak{}double\_\allowbreak{}pair}) via \texttt{Nat.find}, and the factorization transfer underlying Lemma~\ref{lem:recip} (\texttt{reverse\_\allowbreak{}factorization}) via \texttt{Polynomial.reverse} and \texttt{Polynomial.revAt}.
+  \item \textbf{3-AP obstruction engine:} Formalizes the $3$-AP conclusion of Theorem~\ref{thm:3ap} (\texttt{exists\_\allowbreak{}three\_\allowbreak{}ap\_\allowbreak{}of\_\allowbreak{}unfair}) and Corollary~\ref{cor:3ap-free} (\texttt{fair\_\allowbreak{}of\_\allowbreak{}threeAPFree\_\allowbreak{}punctured}) using \texttt{Polynomial.coeff\_\allowbreak{}mul} and \texttt{Finset.Nat.sum\_\allowbreak{}antidiagonal\_\allowbreak{}eq\_\allowbreak{}sum\_\allowbreak{}range\_\allowbreak{}succ}.
+  \item \textbf{Low-degree fairness:} Formalizes Proposition~\ref{prop:deg4} (\texttt{fair\_\allowbreak{}of\_\allowbreak{}natDegree\_\allowbreak{}le\_\allowbreak{}four}) and Corollary~\ref{cor:deg9} under the normalization $f(0) = 1$ (\texttt{fair\_\allowbreak{}of\_\allowbreak{}natDegree\_\allowbreak{}le\_\allowbreak{}nine}) via finite case splits (\texttt{interval\_\allowbreak{}cases}) and \texttt{nlinarith}.
+  \item \textbf{Large-gap tail reduction:} Formalizes Theorem~\ref{thm:large-gap} (\texttt{large\_\allowbreak{}gap\_\allowbreak{}tail\_\allowbreak{}reduction}) and Corollary~\ref{cor:uncond-gap} (\texttt{large\_\allowbreak{}gap\_\allowbreak{}unconditional}) by splitting polynomials into low-degree truncations (\texttt{lowTrunc}) and shifted upper tails (\texttt{upperTail}), avoiding all floating-point arithmetic or \texttt{native\_\allowbreak{}decide}.
 \end{enumerate}
 
-In addition, a companion module (\texttt{Unfair01Probabilistic.lean}) formalizes the bidirectional equivalence between the polynomial statement and the probabilistic formulation over finitely-supported integer distributions (MathOverflow~339137 $\leftrightarrow$ Green's Open Problem~28) via shifted, normalized probability generating functions.
+The formalization covers the one-sided statements actually used in Sections~2--5: the $3$-AP conclusion of Theorem~\ref{thm:3ap} rather than its two-branch refinement, the implication ``$x^{t} f_{0}$ is fair whenever $f_{0}$ is fair'' in Lemma~\ref{lem:x-pow}, the factorization transfer (not the fairness equivalence) in Lemma~\ref{lem:recip}, and Corollary~\ref{cor:deg9} under the normalization $f(0) = 1$. The two-branch refinement of Theorem~\ref{thm:3ap}, on which the coverage count of Remark~\ref{rem:coverage} rests, the ``if and only if'' forms of Lemma~\ref{lem:x-pow} and Lemma~\ref{lem:recip}, and Corollary~\ref{cor:arb-tail} are proved on paper here, the palindromic branch of Corollary~\ref{cor:arb-tail} invoking the classical Krasner--Ranulac theorem~\cite{KrasnerRanulac1937}.
 
-Both modules have been machine-checked in Lean~4.33.1 / Mathlib with \texttt{autoImplicit = false} and \texttt{relaxedAutoImplicit = false} under \texttt{lake --wfail build} (zero errors, zero warnings, and zero \texttt{sorry}s). An automated \texttt{\#print axioms} audit (\texttt{AxiomAudit.lean}) confirms that every main theorem depends exclusively on the standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). \ifrepoURL{The verified Lean~4 source files, continuous-integration workflow, and Python coverage script are archived in the companion repository.}{The verified Lean~4 source files, continuous-integration workflow, and Python coverage script are publicly available at \url{\repoURL}.}
+In addition, a companion module (\texttt{Unfair01Probabilistic.lean}) formalizes the classical bidirectional equivalence between the polynomial statement and the probabilistic formulation over finitely-supported integer distributions (MathOverflow~339137 $\leftrightarrow$ Green's Open Problem~28, \texttt{mathoverflow\_\allowbreak{}339137\_\allowbreak{}probabilistic\_\allowbreak{}iff}) via shifted, normalized probability generating functions.
+
+Both modules have been machine-checked in Lean~4.33.1 / Mathlib with \texttt{autoImplicit = false} and \texttt{relaxedAutoImplicit = false} under \texttt{lake --wfail build} (zero errors, zero warnings, and zero \texttt{sorry}s). An automated \texttt{\#print axioms} audit (\texttt{AxiomAudit.lean}) verifies that every main theorem depends exclusively on the standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). \ifrepoURL{The verified Lean~4 source files, continuous-integration workflow, and Python coverage script are archived in the companion repository.}{The verified Lean~4 source files, continuous-integration workflow, and Python coverage script are publicly available at \url{\repoURL}.}
 
 \section*{Acknowledgements}
 The author thanks the Mathlib and \href{https://github.com/google-deepmind/formal-conjectures}{Formal Conjectures} communities for maintaining the open Lean~4 benchmark that motivated this work, as well as the contributors to \href{https://mathoverflow.net/questions/339137/why-do-polynomials-with-coefficients-0-1-like-to-have-only-factors-with-0-1}{MathOverflow Question~339137} for documenting computational bounds and structural progress on the conjecture.
@@ -371,6 +390,9 @@ In accordance with the editorial policy of \emph{Integers}, AI-assisted tools we
 
 \begin{thebibliography}{9}
 
+\bibitem{KrasnerRanulac1937}
+M.~Krasner and B.~Ranulac, \emph{Sur une propri\'et\'e des polynomes de la division du cercle}, Comptes Rendus Hebdomadaires des S\'eances de l'Acad\'emie des Sciences, Paris \textbf{204} (1937), 397--399.
+
 \bibitem{Ghidelli2022}
 L.~Ghidelli, \emph{Progress on the unfair 0--1-polynomials conjecture using linear recurrences and numerical analysis}, arXiv:2209.09843 (2022), \url{https://arxiv.org/abs/2209.09843}.
 
@@ -378,7 +400,7 @@ L.~Ghidelli, \emph{Progress on the unfair 0--1-polynomials conjecture using line
 K.~G.~Hare, \emph{Computational progress on the unfair 0--1 polynomial conjecture}, arXiv:2307.07363 (2023), \url{https://arxiv.org/abs/2307.07363}.
 
 \bibitem{HighDegTrinomials2026}
-A.~Dvorsky, \emph{The Unfair 0--1 Polynomial Problem and High-Degree Trinomials}, arXiv:2608.19173 (August 2026), \url{https://arxiv.org/abs/2608.19173}.
+A.~Dvorsky, \emph{The Unfair 0--1 Polynomial Problem and High-Degree Trinomials}, arXiv:2608.19173 (2026), \url{https://arxiv.org/abs/2608.19173}.
 
 \bibitem{EpsilonUnfair2026}
 T.~N.~Xuan, D.~H.~Pham, and H.~P.~Lan, \emph{A proof of Hare's $\epsilon$ unfair conjecture}, arXiv:2609.09215 (September 2026), \url{https://arxiv.org/abs/2609.09215}.
@@ -390,7 +412,7 @@ E.~Hasanbegovi\'c, \emph{Structural Results on the Unfair 0--1 Polynomial Conjec
 M.~Firsching et al., \emph{Formal Conjectures: An Open and Evolving Benchmark for Verified Discovery in Mathematics}, arXiv:2605.13171 (2026), \url{https://github.com/google-deepmind/formal-conjectures}.
 
 \bibitem{MO339137}
-Sil et al., \emph{Why do polynomials with coefficients 0, 1 like to have only factors with 0, 1 coefficients?}, MathOverflow Question 339137 (2019--2025), \url{https://mathoverflow.net/questions/339137/why-do-polynomials-with-coefficients-0-1-like-to-have-only-factors-with-0-1}.
+Sil, D.~Zhang, et al., \emph{Why do polynomials with coefficients 0, 1 like to have only factors with 0, 1 coefficients?}, MathOverflow Question 339137 (2019--2026; Positivstellensatz report up to degree $66$ by D.~Zhang, June 2026), \url{https://mathoverflow.net/questions/339137/why-do-polynomials-with-coefficients-0-1-like-to-have-only-factors-with-0-1}.
 
 \end{thebibliography}
 

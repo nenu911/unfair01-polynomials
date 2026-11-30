@@ -154,6 +154,23 @@ def main():
         check(f"d_v={dv}, d_w={dw}, n={n}: tail degree within the degree-9 bound",
               tail_degree <= 9, True)
 
+    print("\n=== Remark 5.3 regime comparison vs. Hasanbegovic (0 <= d_v < 40, 0 <= d_w < 80) ===")
+    regime_mismatches = 0
+    for dv in range(40):
+        for dw in range(80):
+            if dv == 0 and dw == 0:
+                continue
+            n_h = max(dw + 2 * dv, 2 * dw)
+            n_ours = max(dw + 2 * dv + 1, (3 * dw + dv) // 2 + 1, 2 * dw - 9)
+            if (n_ours < n_h) != (dw >= max(2 * dv + 2, 3)):
+                regime_mismatches += 1
+            if (dw == 2 * dv + 1 or (dv == 0 and dw in (1, 2))) and n_ours != n_h:
+                regime_mismatches += 1
+            if dv >= 1 and dw <= 2 * dv and n_ours != n_h + 1:
+                regime_mismatches += 1
+    check("regime comparison mismatches across 3,199 (d_v, d_w) pairs",
+          regime_mismatches, 0)
+
     print()
     if failures:
         print(f"FAILED {len(failures)} check(s): {failures}")
