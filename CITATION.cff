@@ -12,6 +12,11 @@ authors:
     given-names: Zhiyu
     email: zhiyujiang962@gmail.com
 version: "1.0"
+doi: "10.5281/zenodo.24667251"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24667251"
+    description: "Concept DOI, always resolves to the latest release"
 date-released: "2026-11-30"
 license: MIT
 repository-code: "https://github.com/nenu911/unfair01-polynomials"

@@ -5,6 +5,8 @@ Companion Lean 4 / Mathlib formalization, paper source, and numerical verificati
 > **Arithmetic-Progression Obstructions and Improved Large-Gap Bounds for the Unfair 0–1 Polynomial Conjecture**  
 > Zhiyu Jiang (2026)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24667251.svg)](https://doi.org/10.5281/zenodo.24667251)
+
 Aligned with `FormalConjectures/Mathoverflow/339137.lean` in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
 
 ## Repository Layout
@@ -40,7 +42,9 @@ Krasner–Ranulac theorem.
 ## How to Cite
 
 If you use this formalization or the results of the paper, please cite the preprint
-(arXiv identifier will be added once posted) or, in the meantime, this archived repository:
+(arXiv identifier will be added once posted) and the archived software, which has a
+concept DOI `10.5281/zenodo.24667251` (always resolving to the latest version; the DOI of the
+initial release v1.0 is `10.5281/zenodo.24667252`):
 
 ```bibtex
 @misc{jiang2026unfair01,
@@ -48,7 +52,8 @@ If you use this formalization or the results of the paper, please cite the prepr
   title        = {Arithmetic-Progression Obstructions and Improved Large-Gap Bounds
                   for the Unfair {0--1} Polynomial Conjecture},
   year         = {2026},
-  howpublished = {\url{https://github.com/nenu911/unfair01-polynomials}},
+  doi          = {10.5281/zenodo.24667251},
+  url          = {https://github.com/nenu911/unfair01-polynomials},
   note         = {Lean 4 / Mathlib formalization and manuscript}
 }
 ```
