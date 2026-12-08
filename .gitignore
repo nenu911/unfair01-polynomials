@@ -6,3 +6,10 @@ axiom_audit.log
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+# scratch: Zenodo API responses
+/draft.json
+/f[0-9].json
+/pub.json
+/rec.json
+/swh.json
