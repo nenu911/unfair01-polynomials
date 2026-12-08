@@ -165,12 +165,13 @@ arXiv 新账号需要背书（endorsement；2026 年 1 月起机构邮箱不再�
 
 - ✅ **Zenodo *Text/Preprint* 记录**：`10.5281/zenodo.24976083`，2026-12-08 发布，CC BY 4.0，与软件记录 `10.5281/zenodo.24667312` 互链。
 - ✅ **分许可**：`paper/LICENSE` 为 CC BY 4.0 全文；根 `LICENSE` 仍为 MIT，只覆盖代码与脚本。已在第 7 节写明边界。
-- ✅ **Software Heritage 存档**：仓库已提交至 `archive.softwareheritage.org`，snapshot 生成后可引用 SWHID（与 GitHub 无关的第三方永久存档）。
+- ✅ **Software Heritage 存档**：仓库已归档（首次 snapshot 2026-12-08）。这是与 GitHub 无关的第三方永久存档，每次 push 后可在 <https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/nenu911/unfair01-polynomials> 看到最新 snapshot 与 SWHID。
+- ✅ **GitHub Pages 引文页**：<https://nenu911.github.io/unfair01-polynomials/>，带 Highwire `citation_*` meta 标签与 PDF 直链，Google Scholar 可索引；arXiv 上线或期刊见刊后撤掉即可，避免重复索引。
 
 **待办**
 
-- **MathOverflow 339137 答案**：稿子在 `docs/mo-339137-answer.md`。这个问题的关注者基本就是这个猜想的全部活跃研究者，答案自带公开日期，是圈内最有效的"我先说了"。
-- **GitHub Pages 引文页**：`docs/index.html` 带 Highwire `citation_*` meta 标签，Google Scholar 会把这样的页面当论文页索引。arXiv 上线或期刊见刊后可以撤掉，避免重复索引。
+- **MathOverflow 339137 答案**：稿子在 `docs/mo-339137-answer.md`，需要你用自己账号发。这个问题的关注者基本就是这个猜想的全部活跃研究者，答案自带公开日期，是圈内最有效的"我先说了"。
+- **给 `google-deepmind/formal-conjectures` 提 PR**：把形式化并入 `339137.lean` 或新增文件。CI 通过 + 维护者 review 就是代码层面的第三方确认；merged PR 也是日后申请 arXiv 背书的资本。
 - **PDF 首页 DOI 行**：改稿时一并做。现在不改，是为了让仓库里的 PDF 与已存档版本保持同一个 md5——一致性本身就是证据。
 - **正式预印本平台（可选）**：HAL（<https://hal.science>，对国外作者开放、数学版块、可挂 DOI）、Preprints.org / Research Square（Crossref DOI、24–48 小时审核）、ChinaXiv（中科院，国内检索生态更友好）。
 - **arXiv 背书（后补）**：等 MO 答案或 merged PR 出现后再申请，通过率会高得多。
