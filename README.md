@@ -1,11 +1,13 @@
 # Arithmetic-Progression Obstructions and Improved Large-Gap Bounds for the Unfair 0–1 Polynomial Conjecture
 
-> 中文版说明：[README.zh-CN.md](README.zh-CN.md)（含结果解释、验证方式与优先权/防剽窃边界）
+> 中文版：[README.zh-CN.md](README.zh-CN.md)（研究背景、形式化范围与存档说明）
 
-Companion Lean 4 / Mathlib formalization, paper source, and numerical verification scripts for:
+This repository provides the Lean 4 / Mathlib formalization, LaTeX manuscript, and numerical verification scripts accompanying the paper:
 
 > **Arithmetic-Progression Obstructions and Improved Large-Gap Bounds for the Unfair 0–1 Polynomial Conjecture**  
 > Zhiyu Jiang (2026)
+
+The paper establishes three elementary structural results on the unfair 0–1 polynomial conjecture — a local 3-term arithmetic-progression obstruction at the first non-integral coefficient pair, an elementary proof that no unfair factorization has a factor of degree at most 4, and a tail reduction that lowers the large-gap threshold of Hasanbegović (2026) — and machine-checks the structural theorems, together with the equivalence of the polynomial and probabilistic formulations.
 
 [![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24976083.svg)](https://doi.org/10.5281/zenodo.24976083)
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24667251.svg)](https://doi.org/10.5281/zenodo.24667251)
@@ -39,10 +41,10 @@ Aligned with `FormalConjectures/Mathoverflow/339137.lean` in [`google-deepmind/f
 | Corollary 5.2 (Unconditional large-gap bound) | `Unfair01Structural.large_gap_unconditional` | `Unfair01Structural.lean` |
 | MO 339137 $\leftrightarrow$ Green Problem 28 | `Unfair01Probabilistic.mathoverflow_339137_probabilistic_iff` | `Unfair01Probabilistic.lean` |
 
-The following statements are proved on paper only (see Section 6 of the manuscript): the two-branch
-refinement of Theorem 3.1, on which the coverage count of Remark 3.4 rests; the `iff` forms of
-Lemmas 2.1 and 2.4; and Corollary 5.5, whose palindromic branch invokes the classical
-Krasner–Ranulac theorem.
+The following results are established in the manuscript (see Section 6) but lie outside the scope
+of the current formalization: the two-branch refinement of Theorem 3.1 underlying the census bounds
+in Remark 3.4; the biconditional (`iff`) formulations of Lemmas 2.1 and 2.4; and Corollary 5.5,
+whose palindromic case relies on the classical Krasner–Ranulac theorem.
 
 ## How to Cite
 
@@ -93,4 +95,4 @@ lake env lean AxiomAudit.lean
 python3 scripts/verify_theorems.py
 ```
 
-`AxiomAudit.lean` should report only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no `sorryAx`. `verify_theorems.py` recomputes every number printed in the paper (the degree `1 ≤ n ≤ 12` census, the coverage fractions `1360 / 925 / 2742`, the large-gap instances, and the regime-comparison grid of Remark 5.3) and exits non-zero if any of them drifts from the manuscript.
+`AxiomAudit.lean` should report only the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no `sorryAx`. `verify_theorems.py` independently recomputes all numerical invariants reported in the manuscript — the degree `1 ≤ n ≤ 12` census, the coverage counts `1360 / 925 / 2742`, the explicit large-gap instances, and the parameter-regime comparisons of Remark 5.3 — terminating with a non-zero exit status upon any discrepancy.
