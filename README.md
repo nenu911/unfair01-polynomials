@@ -1,5 +1,7 @@
 # Arithmetic-Progression Obstructions and Improved Large-Gap Bounds for the Unfair 0–1 Polynomial Conjecture
 
+> 中文版说明：[README.zh-CN.md](README.zh-CN.md)（含结果解释、验证方式与优先权/防剽窃边界）
+
 Companion Lean 4 / Mathlib formalization, paper source, and numerical verification scripts for:
 
 > **Arithmetic-Progression Obstructions and Improved Large-Gap Bounds for the Unfair 0–1 Polynomial Conjecture**  
