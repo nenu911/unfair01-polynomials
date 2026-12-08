@@ -7,7 +7,10 @@ Companion Lean 4 / Mathlib formalization, paper source, and numerical verificati
 > **Arithmetic-Progression Obstructions and Improved Large-Gap Bounds for the Unfair 0–1 Polynomial Conjecture**  
 > Zhiyu Jiang (2026)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24667251.svg)](https://doi.org/10.5281/zenodo.24667251)
+[![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24976083.svg)](https://doi.org/10.5281/zenodo.24976083)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24667251.svg)](https://doi.org/10.5281/zenodo.24667251)
+
+Preprint (CC BY 4.0): [10.5281/zenodo.24976083](https://doi.org/10.5281/zenodo.24976083). Archived software: concept DOI [10.5281/zenodo.24667251](https://doi.org/10.5281/zenodo.24667251) (v1.0 `24667252`, v1.1 `24667312`).
 
 Aligned with `FormalConjectures/Mathoverflow/339137.lean` in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
 
@@ -43,10 +46,23 @@ Krasner–Ranulac theorem.
 
 ## How to Cite
 
-If you use this formalization or the results of the paper, please cite the preprint
-(arXiv identifier will be added once posted) and the archived software, which has a
-concept DOI `10.5281/zenodo.24667251` (always resolving to the latest version; the DOI of the
-initial release v1.0 is `10.5281/zenodo.24667252`):
+If you use the paper's results, cite the preprint (Zenodo, 2026-12-08, CC BY 4.0):
+
+```bibtex
+@misc{jiang2026unfair01preprint,
+  author       = {Zhiyu Jiang},
+  title        = {Arithmetic-Progression Obstructions and Improved Large-Gap Bounds
+                  for the Unfair {0--1} Polynomial Conjecture},
+  year         = {2026},
+  doi          = {10.5281/zenodo.24976083},
+  url          = {https://doi.org/10.5281/zenodo.24976083},
+  note         = {Preprint}
+}
+```
+
+If you use the formalization or the verification scripts, please also cite the archived
+software, which has a concept DOI `10.5281/zenodo.24667251` (always resolving to the latest
+version; the DOI of the initial release v1.0 is `10.5281/zenodo.24667252`):
 
 ```bibtex
 @misc{jiang2026unfair01,
@@ -59,6 +75,12 @@ initial release v1.0 is `10.5281/zenodo.24667252`):
   note         = {Lean 4 / Mathlib formalization and manuscript}
 }
 ```
+
+## License
+
+Code, scripts and CI configuration: MIT (`LICENSE`). Paper text (`.tex`, `.pdf` in
+`paper/`): CC BY 4.0 (`paper/LICENSE`). The Zenodo preprint record is under CC BY 4.0;
+the software records v1.0/v1.1 remain MIT.
 
 ## Local Verification
 

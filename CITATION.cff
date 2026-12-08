@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this formalization or the results it verifies, please cite the preprint or this repository."
+message: "If you use the results of the paper, cite the preprint; if you use the formalization or scripts, cite this software too."
 title: "Arithmetic-Progression Obstructions and Improved Large-Gap Bounds for the Unfair 0-1 Polynomial Conjecture"
 abstract: >-
   Lean 4 / Mathlib formalization, manuscript, and numerical verification scripts for
@@ -11,7 +11,7 @@ authors:
   - family-names: Jiang
     given-names: Zhiyu
     email: zhiyujiang962@gmail.com
-version: "1.0"
+version: "1.1"
 doi: "10.5281/zenodo.24667251"
 identifiers:
   - type: doi
@@ -20,6 +20,16 @@ identifiers:
 date-released: "2026-11-30"
 license: MIT
 repository-code: "https://github.com/nenu911/unfair01-polynomials"
+preferred-citation:
+  type: generic
+  title: "Arithmetic-Progression Obstructions and Improved Large-Gap Bounds for the Unfair 0-1 Polynomial Conjecture"
+  authors:
+    - family-names: Jiang
+      given-names: Zhiyu
+      email: zhiyujiang962@gmail.com
+  year: 2026
+  doi: "10.5281/zenodo.24976083"
+  url: "https://doi.org/10.5281/zenodo.24976083"
 keywords:
   - unfair 0-1 polynomial conjecture
   - Newman polynomials

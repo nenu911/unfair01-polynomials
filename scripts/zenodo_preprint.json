@@ -1,0 +1,52 @@
+{
+  "access": {
+    "record": "public",
+    "files": "public"
+  },
+  "files": {
+    "enabled": true
+  },
+  "metadata": {
+    "title": "Arithmetic-Progression Obstructions and Improved Large-Gap Bounds for the Unfair 0-1 Polynomial Conjecture",
+    "publication_date": "2026-12-08",
+    "resource_type": { "id": "publication-preprint" },
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Jiang, Zhiyu",
+          "given_name": "Zhiyu",
+          "family_name": "Jiang"
+        }
+      }
+    ],
+    "description": "<p>The unfair 0-1 polynomial conjecture (Letac, ca. 1969; MathOverflow 339137; Green's Open Problem 28) asks whether every factorization of a 0-1 polynomial into monic polynomials with nonnegative real coefficients must itself consist of 0-1 polynomials. Building on the coefficient-pair framework of Hasanbegovi&#263; (2026), we establish three elementary, self-contained structural results.</p><p>First, we prove a local obstruction at the smallest non-integer pair: every unfair 0-1 polynomial f with f(0) = 1 contains a non-trivial 3-term arithmetic progression inside its punctured support, so every 0-1 polynomial whose punctured support (or reciprocal punctured support) is 3-AP-free is fair, even with arbitrarily many doubling pairs (i, 2i). Second, we give a complete elementary proof, noted without proof by Ghidelli (2022), that no unfair factorization has a factor of degree at most 4, whence every 0-1 polynomial of degree at most 9 is unconditionally fair. Third, we answer Hasanbegovi&#263;'s question on the large-gap bound for two-block polynomials: for n &gt; max{d_w + 2 d_v, (3 d_w + d_v)/2}, fairness reduces strictly to fairness of the upper tail, and combining this with the degree-9 bound yields the unconditional threshold n &gt;= max{d_w + 2 d_v + 1, floor((3 d_w + d_v)/2) + 1, 2 d_w - 9}, a strict improvement whenever d_w &gt;= max{2 d_v + 2, 3}.</p><p>The structural theorems are machine-checked, sorry-free, in Lean 4 / Mathlib (v4.33.1) and aligned with FormalConjectures/Mathoverflow/339137.lean; a separate module formalizes the bidirectional equivalence between the polynomial statement and the probabilistic formulation (MathOverflow 339137 &lt;-&gt; Green's Open Problem 28). All numerical claims are recomputed independently by a Python script.</p><p>Companion software (Lean sources, CI, verification scripts, LaTeX source and compiled PDF): <a href=\"https://doi.org/10.5281/zenodo.24667312\">10.5281/zenodo.24667312</a>. Repository: <a href=\"https://github.com/nenu911/unfair01-polynomials\">github.com/nenu911/unfair01-polynomials</a>.</p>",
+    "publisher": "Zenodo",
+    "version": "1.0",
+    "rights": [
+      { "id": "cc-by-4.0" }
+    ],
+    "subjects": [
+      { "subject": "unfair 0-1 polynomial conjecture" },
+      { "subject": "Newman polynomials" },
+      { "subject": "arithmetic progressions" },
+      { "subject": "Lean 4" },
+      { "subject": "Mathlib" },
+      { "subject": "formal verification" }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.24667312",
+        "scheme": "doi",
+        "relation_type": { "id": "issupplementedby" },
+        "resource_type": { "id": "software" }
+      },
+      {
+        "identifier": "https://github.com/nenu911/unfair01-polynomials",
+        "scheme": "url",
+        "relation_type": { "id": "issupplementedby" },
+        "resource_type": { "id": "software" }
+      }
+    ]
+  }
+}

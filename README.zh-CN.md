@@ -2,7 +2,8 @@
 
 > 中文版说明 ｜ English: [README.md](README.md)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24667251.svg)](https://doi.org/10.5281/zenodo.24667251)
+[![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24976083.svg)](https://doi.org/10.5281/zenodo.24976083)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24667251.svg)](https://doi.org/10.5281/zenodo.24667251)
 
 本仓库是论文 **《Arithmetic-Progression Obstructions and Improved Large-Gap Bounds for the Unfair 0–1 Polynomial Conjecture》**（Zhiyu Jiang, 2026）的配套材料：Lean 4 / Mathlib 形式化证明、LaTeX 源文件与编译稿、以及一个可独立重算论文全部数字的 Python 校验脚本。
 
@@ -99,7 +100,21 @@ python3 scripts/verify_theorems.py
 
 ## 5. 如何引用
 
-若使用本形式化或其验证的结果，请引用下方存档记录（arXiv 预印本上线后请一并引用；概念 DOI `10.5281/zenodo.24667251` 恒指向最新版；v1.0 的版本 DOI 为 `10.5281/zenodo.24667252`，v1.1 为 `10.5281/zenodo.24667312`）：
+若使用论文结果，引用**预印本**（2026-12-08 发布，CC BY 4.0）：
+
+```bibtex
+@misc{jiang2026unfair01preprint,
+  author       = {Zhiyu Jiang},
+  title        = {Arithmetic-Progression Obstructions and Improved Large-Gap Bounds
+                  for the Unfair {0--1} Polynomial Conjecture},
+  year         = {2026},
+  doi          = {10.5281/zenodo.24976083},
+  url          = {https://doi.org/10.5281/zenodo.24976083},
+  note         = {Preprint}
+}
+```
+
+若使用形式化代码或校验脚本，再一并引用**存档软件**（概念 DOI `10.5281/zenodo.24667251` 恒指向最新版；v1.0 为 `10.5281/zenodo.24667252`，v1.1 为 `10.5281/zenodo.24667312`）：
 
 ```bibtex
 @misc{jiang2026unfair01,
@@ -121,7 +136,8 @@ python3 scripts/verify_theorems.py
 
 ### 6.1 已经具备的在先证据
 
-- **第三方时间戳。** Zenodo 记录于 2026-11-30 发布（软件类型，v1.1），DOI 由 DataCite 铸造，不可回填、不可篡改；概念 DOI 恒指向最新版本。GitHub 公开仓库另有 7 次提交（2026-11-26 至 11-30）与 `v1.0`、`v1.1` 两个 tag。
+- **第三方时间戳。** Zenodo 软件记录于 2026-11-30 发布（v1.1），DOI 由 DataCite 铸造，不可回填、不可篡改；概念 DOI 恒指向最新版本。GitHub 公开仓库另有 7 次提交（2026-11-26 至 11-30）与 `v1.0`、`v1.1` 两个 tag。
+- **预印本记录（2026-12-08 新增）。** Zenodo 上已有一条 *Text → Preprint* 记录，DOI `10.5281/zenodo.24976083`，CC BY 4.0，与软件记录互链。它让"论文"本身成为可引用、可被 OpenAIRE / Google Scholar 收割的对象，而不再只是"一个软件包"。
 - **全文公开。** 论文 `.tex` 与 `.pdf` 随仓库和 Zenodo 压缩包一起公开，任何人可在任意时刻取到同一版本；文本可比对，事后"独立发现"的主张会撞上公开记录。
 - **可执行的核验物。** Lean 源码 + CI + Python 校验脚本构成一份"能被第三方独立重跑"的证据。这比时间戳更强：抄走文字容易，抄不走"能编译、能过公理审计、数字逐项对得上"。
 - **引用机制。** `CITATION.cff`、README 的 How to Cite、BibTeX 条目均已就位。
@@ -132,58 +148,53 @@ python3 scripts/verify_theorems.py
 
 | 缺口 | 现状 | 后果 |
 |---|---|---|
-| **许可错配** | 整仓（含 `paper/` 的 `.tex` 与 `.pdf`）只有一份 MIT | MIT 授予复制、修改、再发布、再许可、销售的权利，**唯一义务是保留版权声明与许可声明**（其中含作者姓名），但不要求引用、不禁止改写、也不要求声明改动。因此"整段搬走并附上 MIT 声明"在许可层面即合规；而"改写后署自己的名"这一真正的学术剽窃，MIT 完全约束不到。用软件许可覆盖论文文本，等于自己放弃了最该保留的那项约束 |
-| **存档类型** | Zenodo 记录类型是 *Software* | 数学同行按 arXiv / 期刊检索，不搜"软件"记录；优先级在学科内的可见度偏低 |
-| **无预印本** | arXiv 需背书，暂无任何预印本平台记录（替代路径见 6.3） | 缺一个学科共同体认得的公开时间戳与可检索入口；Zenodo 的 *Software* 记录不会被当作预印本 |
+| **许可** | 根 `LICENSE` 是 MIT（代码）；`paper/LICENSE` 自 2026-12-08 起为 CC BY 4.0，Zenodo 预印本记录同样声明 CC BY 4.0 | 分许可已落地。但要注意：CC BY 只要求"署名"，**不禁止改写**，也不保护定理本身——它约束的是"整段搬运文本"，不是"换个写法把结论说成自己的" |
+| **存档类型** | 已有 *Text/Preprint* 记录（2026-12-08）与 *Software* 记录两条 | 学科检索的可见度问题基本解决；剩下的差距只在 arXiv 的圈内习惯 |
+| **无 arXiv 版本** | arXiv 需背书，暂未提交 | 数学同行按 arXiv 检索时找不到；但已有可引用 DOI，举证与引用不再依赖 arXiv |
 | **身份消歧** | 仅 `CITATION.cff` 里一个 Gmail；无 ORCID | "Zhiyu Jiang" 同名者多，引用归属易混，也削弱"这是我"的举证 |
 | **声明强度** | README 与 CFF 只有 "please cite" | 这是**请求**而非**条件**；对未引用转载没有明确立场 |
-| **稿件自身** | `.tex` 里没有版权行、DOI 行或 preprint 标记 | PDF 单独流出时无法自证来源与版本 |
+| **稿件自身** | `.tex` 里没有版权行、DOI 行或 preprint 标记 | PDF 单独流出时无法自证来源与版本（修复留到下一次改稿，避免与已存档 PDF 的 md5 不一致） |
 
 另需注意：Git 提交时间是本地时钟，可被伪造；真正可靠的只有 Zenodo 的发布时间与 DOI 记录。举证时应以 DOI/存档包为准，而不是 commit 时间。
 
-### 6.3 没有 arXiv 时怎么补优先权（按性价比排序）
+### 6.3 没有 arXiv 时的替代路径（2026-12-08 进展）
 
-arXiv 新账号需要背书（endorsement；2026 年 1 月起机构邮箱不再单独算数）。背书只确认"投稿者是真实研究者"，并不评审结论。若一时拿不到，下面几条组合起来能覆盖绝大部分作用，**而且都不需要任何人替你说话**。
+arXiv 新账号需要背书（endorsement；2026 年 1 月起机构邮箱不再单独算数）。背书只确认"投稿者是真实研究者"，并不评审结论。下面是替代方案的实际状态。
 
-**今天就能做（完全自控）**
+**已完成**
 
-1. **分许可。** 代码保持 MIT；`paper/` 下的文本改用 CC BY 4.0（允许转载但强制署名），若不愿被改编则 CC BY-NC-ND 4.0。许可证只对"转载文本"有意义，对"重证定理"仍然无效。
-2. **Zenodo 增发一条 *Text/Preprint* 记录**（只放 PDF，类型选 Text → Preprint），与现有 Software 记录互链。十分钟，立刻得到一个"预印本"类型、带 DOI、被 OpenAIRE 收割的记录。
-3. **Software Heritage 存档仓库。** 在 <https://archive.softwareheritage.org/save/> 提交仓库 URL，得到 SWHID：独立于 GitHub 的永久存档与时间戳，引用时可与 DOI 并列。
-4. **PDF 首页加一行** `Preprint — 2026-11-30 — doi:10.5281/zenodo.24667251`，并在 `.tex` 里补版权行；单独流出的 PDF 从此能自证出处。
-5. **GitHub Pages 加 Highwire `citation_*` meta 标签**（title / author / date / pdf_url）。Google Scholar 会把这样的页面当论文页索引——没有 arXiv 时，这是让论文进入学术搜索最直接的一步。
+- ✅ **Zenodo *Text/Preprint* 记录**：`10.5281/zenodo.24976083`，2026-12-08 发布，CC BY 4.0，与软件记录 `10.5281/zenodo.24667312` 互链。
+- ✅ **分许可**：`paper/LICENSE` 为 CC BY 4.0 全文；根 `LICENSE` 仍为 MIT，只覆盖代码与脚本。已在第 7 节写明边界。
+- ✅ **Software Heritage 存档**：仓库已提交至 `archive.softwareheritage.org`，snapshot 生成后可引用 SWHID（与 GitHub 无关的第三方永久存档）。
 
-**需要一次公开动作（不是背书）**
+**待办**
 
-6. **在 MathOverflow 339137 补一条答案**：三个结果各一句话，附仓库与 DOI 链接，注明证明已形式化。这个问题的关注者基本就是这个猜想的全部活跃研究者；答案自带公开日期，是圈内最有效的"我先说了"。
-7. **给 `google-deepmind/formal-conjectures` 提 PR**，把形式化并入 `339137.lean` 或新增文件。CI 通过 + 维护者 review 就是代码层面的第三方确认；merged PR 也会成为日后申请 arXiv 背书的资本（背书人只需确认你是活跃贡献者）。
-
-**确实需要一个预印本平台（均无需背书）**
-
-8. **HAL**（<https://hal.science>）：法国国家开放存档，对国外作者开放，有数学版块，版块审核通常几天，可挂 DOI，被 Google Scholar / BASE / OpenAIRE 收录。
-9. **Preprints.org**（MDPI）或 **Research Square**：多学科、免费、Crossref DOI、24–48 小时审核。
-10. **ChinaXiv**（中科院，<https://chinaxiv.org>）：中文语境、有"网络首发"时间戳，对国内查重与检索生态更友好。
+- **MathOverflow 339137 答案**：稿子在 `docs/mo-339137-answer.md`。这个问题的关注者基本就是这个猜想的全部活跃研究者，答案自带公开日期，是圈内最有效的"我先说了"。
+- **GitHub Pages 引文页**：`docs/index.html` 带 Highwire `citation_*` meta 标签，Google Scholar 会把这样的页面当论文页索引。arXiv 上线或期刊见刊后可以撤掉，避免重复索引。
+- **PDF 首页 DOI 行**：改稿时一并做。现在不改，是为了让仓库里的 PDF 与已存档版本保持同一个 md5——一致性本身就是证据。
+- **正式预印本平台（可选）**：HAL（<https://hal.science>，对国外作者开放、数学版块、可挂 DOI）、Preprints.org / Research Square（Crossref DOI、24–48 小时审核）、ChinaXiv（中科院，国内检索生态更友好）。
+- **arXiv 背书（后补）**：等 MO 答案或 merged PR 出现后再申请，通过率会高得多。
 
 **不建议**：viXra。无需审核，但信誉成本高，反而削弱"这份工作值得认真对待"的信号。
 
-**仍可后补**：等 MO 答案或 merged PR 出现后再申请 arXiv 背书，通过率会高得多；届时有真正的学科时间戳，再在 Zenodo 补 `is supplemented by` 关联即可。
-
 **发现未引用的使用怎么办**：以 DOI 时间戳 + 存档包（`.zip` 有 md5）+ 形式化差异为证据，向期刊编辑、平台或作者单位举报即可；本仓库的结构让"抄了哪一段"的比对成本很低。
 
-> 一句话结论：现有设置已经能证明"这份工作先公开于 2026-11-30、内容可逐字核验"，足以支撑优先权主张；但它**不是**防剽窃的法律屏障——MIT 覆盖论文文本反而是个漏洞。补一条预印本记录（Zenodo Text/Preprint 或 HAL）与分许可是性价比最高的两步；arXiv 缺背书不致命，MO 答案 + 上游 PR 反而更能替代它。
+> 一句话结论：截至 2026-12-08，这份工作同时有软件 DOI（24667251）、预印本 DOI（24976083）、分许可（代码 MIT / 论文 CC BY 4.0）与可执行的 Lean 核验，优先权链已闭合。剩下的缺口不再是"证明这是谁的"，而是"让数学圈看见"——MO 答案与上游 PR 就是为此；再往后是期刊。
 
 ---
 
 ## 7. 许可
 
-当前：整仓 **MIT**（见 [LICENSE](LICENSE)）。即允许自由使用、修改、再发布，条件是保留版权与许可声明。
+- **代码与脚本**（`.lean`、`scripts/`、CI 配置）：**MIT**，见 [LICENSE](LICENSE)。允许自由使用、修改、再发布，条件是保留版权与许可声明。
+- **论文文本**（`paper/` 下的 `.tex`、`.pdf`）：**CC BY 4.0**，见 [paper/LICENSE](paper/LICENSE)。转载须署名，不禁止改写——这与 MIT 的差别只是"必须署名"，并不保护定理本身。
 
-**注意**：MIT 是软件许可，用作论文文本的许可并不合适，且不构成引用要求。正文的学术使用请遵循第 5、6 节的引用约定；计划中的分许可（代码 MIT + 论文 CC BY 4.0）见 6.3。
+Zenodo 预印本记录采用 CC BY 4.0 声明；软件记录（v1.0 / v1.1）发布时用的是 MIT，历史版本不受影响。
 
 ## 8. 版本与联系
 
-- 概念 DOI：`10.5281/zenodo.24667251`（恒指向最新版）
-- `v1.0`：`10.5281/zenodo.24667252` ｜ `v1.1`：`10.5281/zenodo.24667312`
+- 预印本 DOI：`10.5281/zenodo.24976083`（2026-12-08）
+- 软件概念 DOI：`10.5281/zenodo.24667251`（恒指向最新版）
+- 软件 `v1.0`：`10.5281/zenodo.24667252` ｜ `v1.1`：`10.5281/zenodo.24667312`
 - 仓库：<https://github.com/nenu911/unfair01-polynomials>
 - 作者：Zhiyu Jiang ｜ zhiyujiang962@gmail.com
 
