@@ -175,7 +175,7 @@ python3 scripts/verify_theorems.py
 - 向 `google-deepmind/formal-conjectures` 提交 PR，将形式化并入 `339137.lean` 或新增文件；CI 通过及维护者审阅可视为代码层面的第三方确认，亦有助于日后申请 arXiv 背书；
 - PDF 首页 DOI 行的补入，与下一次改稿一并处理；
 - 正式预印本平台（可选）：HAL（<https://hal.science>，对国外作者开放，设数学版块，可分配 DOI）、Preprints.org / Research Square（Crossref DOI，审核约 24–48 小时）、ChinaXiv（中国科学院，国内检索生态较为友好）；
-- arXiv 背书（后补）：待答案或 merged PR 公开后申请，通过概率更高。
+- arXiv 背书：2026 年规则、候选人与邮件模板见 `docs/arxiv-endorsement.md`；建议在 MathOverflow 答案或 merged PR 公开后申请。
 
 不建议使用 viXra：其无需审核，但信誉成本较高，会削弱研究工作的可信度信号。
 
