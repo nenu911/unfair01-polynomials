@@ -153,7 +153,7 @@ python3 scripts/verify_theorems.py
 |---|---|---|
 | **许可范围** | 根 `LICENSE` 为 MIT（代码与脚本）；`paper/LICENSE` 为 CC BY 4.0（论文文本）；Zenodo 预印本记录声明 CC BY 4.0 | 分许可已落实。CC BY 仅要求署名，不禁止演绎，亦不构成对数学命题的独占 |
 | **存档类型** | 已有 *Text/Preprint* 与 *Software* 两类记录 | 学科检索可见性的主要缺口已消除，剩余差异仅在 arXiv 的圈内检索习惯 |
-| **arXiv 版本** | arXiv 新账号需现有投稿人背书，暂未提交 | 同行按 arXiv 检索时不可见；但既有 DOI 足以支撑引用与举证 |
+| **arXiv 版本** | 已获 `math.NT` 背书，2026-12-17 已提交；审核/公告中，正式编号待分配 | 公告上线后补入正式编号与链接；当前引用仍以 Zenodo DOI 为准 |
 | **作者身份标识** | `CITATION.cff` 仅含电子邮箱，尚无 ORCID | 同名作者情形下可能影响引用归属的判定 |
 | **引用要求强度** | README 与 CFF 中的 please cite 属请求而非许可条件 | 对未标注来源的转载缺乏明确约束 |
 | **手稿自身标识** | `.tex` 未含版权行与 DOI 行 | PDF 单独流出时无法自证来源；为避免与已存档 PDF 的 md5 不一致，该修订留待下一版 |
@@ -165,6 +165,7 @@ python3 scripts/verify_theorems.py
 **已完成**
 
 - Zenodo *Text/Preprint* 记录：`10.5281/zenodo.24976083`，2026-12-08，CC BY 4.0，与软件记录 `10.5281/zenodo.24667312` 相互关联；
+- arXiv `math.NT` 背书：2026-12-16 获 Peter Müller 背书，arXiv 官方邮件确认；2026-12-17 已提交（临时编号 `submit/8517103`，CC BY 4.0），审核/公告中；
 - 分许可：`paper/LICENSE` 为 CC BY 4.0 全文，根 `LICENSE` 仍为 MIT，仅覆盖代码与脚本，边界已在第 7 节写明；
 - Software Heritage 归档：已生成 snapshot，入口见 6.1；
 - GitHub Pages 引文页：已上线，入口见 6.1。
@@ -173,9 +174,9 @@ python3 scripts/verify_theorems.py
 
 - MathOverflow 339137 的答案草稿见 `docs/mo-339137-answer.md`，需由作者本人发布。该问题的关注者基本覆盖本猜想的活跃研究者，答案本身即可构成带日期的公开记录；
 - 向 `google-deepmind/formal-conjectures` 提交 PR，将形式化并入 `339137.lean` 或新增文件；CI 通过及维护者审阅可视为代码层面的第三方确认，亦有助于日后申请 arXiv 背书；
+- arXiv 公告上线后，在 README 与引文页补入正式编号和链接，并更新 MathOverflow 答案草稿中的引用信息；如审核要求修改则按要求处理；
 - PDF 首页 DOI 行的补入，与下一次改稿一并处理；
 - 正式预印本平台（可选）：HAL（<https://hal.science>，对国外作者开放，设数学版块，可分配 DOI）、Preprints.org / Research Square（Crossref DOI，审核约 24–48 小时）、ChinaXiv（中国科学院，国内检索生态较为友好）；
-- arXiv 背书：2026 年规则、候选人与邮件模板见 `docs/arxiv-endorsement.md`；建议在 MathOverflow 答案或 merged PR 公开后申请。
 
 不建议使用 viXra：其无需审核，但信誉成本较高，会削弱研究工作的可信度信号。
 
@@ -198,4 +199,4 @@ Zenodo 预印本记录采用 CC BY 4.0 声明；软件记录（v1.0 / v1.1）发
 - 仓库：<https://github.com/nenu911/unfair01-polynomials>
 - 作者：Zhiyu Jiang ｜ zhiyujiang962@gmail.com
 
-手稿附有 AI 使用声明（按其目标期刊 *Integers* 的编辑部政策撰写）：AI 工具用于文献检索、符号验算与 Lean 形式化草拟，全部数学陈述、证明与参考文献由作者独立核验并负责。
+手稿附有 AI 使用声明：AI 工具用于文献检索、符号验算与 Lean 形式化草拟，全部数学陈述、证明与参考文献由作者独立核验并负责。

@@ -1,5 +1,7 @@
 # arXiv 背书：2026 年规则下的可行路径
 
+> **状态（2026-12-17）：已办结。** 2026-12-16 获 Peter Müller 的 `math.NT` 背书，arXiv 官方邮件确认；2026-12-17 已提交（临时编号 `submit/8517103`，CC BY 4.0），审核/公告中，正式编号待分配。以下规则、候选人与模板保留为过程记录，无需继续发送背书请求。
+>
 > 本文件是操作手册，不是承诺。规则以 arXiv 官方页面为准：
 > <https://info.arxiv.org/help/endorsement.html>。
 
@@ -153,7 +155,7 @@ that is strictly lower whenever d_w >= max{2 d_v + 2, 3}.
 - 不要给 arXiv 员工写信要求豁免——政策明文不受理。
 - 不要同一封信同时发给十个人；arXiv 明确称之为不当行为。
 
-## 8. 今天就能做的三步
+## 8. 当时的准备步骤（已办结）
 
 1. 决定主分类（建议 math.NT；备选 math.GM）。
 2. 挑 3 位候选人，逐一用 "Which authors of this paper are endorsers?" 确认资格，并找到邮箱。

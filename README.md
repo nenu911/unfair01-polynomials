@@ -14,6 +14,8 @@ The paper establishes three elementary structural results on the unfair 0–1 po
 
 Preprint (CC BY 4.0): [10.5281/zenodo.24976083](https://doi.org/10.5281/zenodo.24976083). Archived software: concept DOI [10.5281/zenodo.24667251](https://doi.org/10.5281/zenodo.24667251) (v1.0 `24667252`, v1.1 `24667312`).
 
+The manuscript was submitted to arXiv on 17 December 2026 (primary category math.NT, CC BY 4.0) and is under consideration; the final arXiv identifier will be added once announced.
+
 Aligned with `FormalConjectures/Mathoverflow/339137.lean` in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
 
 ## Repository Layout
